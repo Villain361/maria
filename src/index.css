@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 0%; /* Pure Black */
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 100% 35%; /* Primary Accent Red #b30000 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 100% 20%; /* Dark red gradients #660000 base */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 100% 8%; /* Very dark red for subtle fills */
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 100% 15%;
+    --input: 0 0% 15%;
+    --ring: 0 100% 35%;
+
+    --radius: 0.5rem;
+    
+    --glow-red: 0 100% 55%; /* #ff1a1a */
+    --gold: 47 64% 52%; /* #d4af37 */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground overflow-x-hidden selection:bg-primary/30;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px hsla(var(--glow-red) / 0.5), 0 0 20px hsla(var(--glow-red) / 0.3);
+  }
+  
+  .text-glow-gold {
+    text-shadow: 0 0 10px hsla(var(--gold) / 0.5), 0 0 20px hsla(var(--gold) / 0.3);
+  }
+
+  .glass-card {
+    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)];
+  }
+
+  .cosmic-gradient {
+    background: radial-gradient(circle at center, hsla(var(--primary) / 0.15) 0%, transparent 70%);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); filter: drop-shadow(0 0 5px hsla(var(--glow-red) / 0.5)); }
+  50% { opacity: 1; transform: scale(1.05); filter: drop-shadow(0 0 15px hsla(var(--glow-red) / 0.8)); }
+}
